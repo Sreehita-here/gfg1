@@ -1,0 +1,152 @@
+
+==================================================
+EXECUTING SQL:
+SELECT "Language", SUM(CAST("Leads" AS BIGINT)) AS "Total_Leads" FROM "df" WHERE "Leads" IS NOT NULL GROUP BY "Language" ORDER BY "Total_Leads" DESC
+SQL Result: 4 rows returned
+Sample: {'Language': 'Hindi', 'Total_Leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT
+    "Campaign_Type",
+    AVG(CAST("ROI" AS DOUBLE)) AS "avg_roi",
+    SUM(CAST("Revenue" AS DOUBLE)) AS "total_revenue"
+FROM
+    "df"
+WHERE
+    "ROI" IS NOT NULL AND "Revenue" IS NOT NULL
+GROUP BY
+    "Campaign_Type"
+ORDER BY
+    "avg_roi" DESC, "total_revenue" DESC;
+SQL Result: 5 rows returned
+Sample: {'Campaign_Type': 'Social Media', 'avg_roi': 2.7547840561, 'total_revenue': 5751837620.0}
+
+==================================================
+EXECUTING SQL:
+SELECT STRPTIME("Date", '%d-%m-%Y')::DATE AS campaign_date, SUM(CAST("Revenue" AS DOUBLE)) AS total_revenue FROM "df" WHERE "Revenue" IS NOT NULL AND "Date" IS NOT NULL GROUP BY campaign_date ORDER BY campaign_date ASC
+SQL Result: 359 rows returned
+Sample: {'campaign_date': 1719792000000, 'total_revenue': 89276163.0}
+
+==================================================
+EXECUTING SQL:
+SELECT
+    "Month",
+    SUM("Sales") AS "Total Sales"
+FROM
+    "df"
+GROUP BY
+    "Month"
+ORDER BY
+    CASE "Month"
+        WHEN 'January' THEN 1
+        WHEN 'February' THEN 2
+        WHEN 'March' THEN 3
+        WHEN 'April' THEN 4
+        WHEN 'May' THEN 5
+        WHEN 'June' THEN 6
+        WHEN 'July' THEN 7
+        WHEN 'August' THEN 8
+        WHEN 'September' THEN 9
+        WHEN 'October' THEN 10
+        WHEN 'November' THEN 11
+        WHEN 'December' THEN 12
+    END;
+SQL Result: 4 rows returned
+Sample: {'Month': 'January', 'Total Sales': 2800.0}
+
+==================================================
+EXECUTING SQL:
+SELECT STRFTIME(STRPTIME("Date", '%d-%m-%Y'), '%Y-%m') AS "month", SUM(CAST("Conversions" AS BIGINT)) AS "total_conversions" FROM "df" GROUP BY "month" ORDER BY "month"
+SQL Result: 13 rows returned
+Sample: {'month': '2024-07', 'total_conversions': 5224622.0}
+
+==================================================
+EXECUTING SQL:
+SELECT "Language", SUM(CAST("Leads" AS BIGINT)) AS "Total Leads" FROM "df" GROUP BY "Language" ORDER BY "Total Leads" DESC
+SQL Result: 5 rows returned
+Sample: {'Language': 'Hindi', 'Total Leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT TRIM(UNNEST(STRING_SPLIT("Channel_Used", ','))) AS "Individual_Channel", AVG(CAST("ROI" AS DOUBLE)) AS "Average_ROI", SUM(CAST("Revenue" AS DOUBLE)) AS "Total_Revenue" FROM "df" WHERE "ROI" IS NOT NULL AND "Revenue" IS NOT NULL AND "Channel_Used" IS NOT NULL GROUP BY "Individual_Channel" ORDER BY "Average_ROI" DESC
+SQL EXECUTION ERROR: Binder Error: UNNEST not supported here
+
+==================================================
+EXECUTING SQL:
+SELECT STRFTIME(TO_DATE("Date", '%d-%m-%Y'), '%Y-%m') AS "Month", SUM(CAST("Conversions" AS BIGINT)) AS "Total Conversions" FROM "df" WHERE "Conversions" IS NOT NULL GROUP BY 1 ORDER BY 1
+SQL EXECUTION ERROR: Catalog Error: Scalar Function with name to_date does not exist!
+Did you mean "to_days"?
+
+==================================================
+EXECUTING SQL:
+SELECT
+    STRPTIME("Date", '%d-%m-%Y') AS "campaign_date",
+    AVG(CAST("ROI" AS DOUBLE)) AS "average_roi"
+FROM
+    "df"
+WHERE
+    "Date" IS NOT NULL AND "ROI" IS NOT NULL AND TRY_CAST("ROI" AS DOUBLE) IS NOT NULL
+GROUP BY
+    "campaign_date"
+ORDER BY
+    "campaign_date";
+SQL Result: 359 rows returned
+Sample: {'campaign_date': 1719792000000, 'average_roi': 3.0931818182}
+
+==================================================
+EXECUTING SQL:
+SELECT "Language", SUM(CAST("Leads" AS BIGINT)) AS "Total_Leads" FROM "df" WHERE "Language" IS NOT NULL GROUP BY "Language" ORDER BY "Total_Leads" DESC
+SQL Result: 4 rows returned
+Sample: {'Language': 'Hindi', 'Total_Leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT
+    "Language",
+    SUM(CAST("Leads" AS BIGINT)) AS total_leads
+FROM
+    "df"
+WHERE
+    "Language" IN ('Hindi', 'English')
+GROUP BY
+    "Language"
+ORDER BY
+    total_leads DESC
+SQL Result: 2 rows returned
+Sample: {'Language': 'Hindi', 'total_leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT "Language", SUM(CAST("Leads" AS BIGINT)) AS "Total Leads" FROM "df" WHERE "Leads" IS NOT NULL GROUP BY "Language" ORDER BY "Total Leads" DESC
+SQL Result: 4 rows returned
+Sample: {'Language': 'Hindi', 'Total Leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT "Language", SUM(CAST("Leads" AS BIGINT)) AS "Total_Leads" FROM "df" WHERE "Language" IN ('Hindi', 'English') GROUP BY "Language" ORDER BY "Total_Leads" DESC
+SQL Result: 2 rows returned
+Sample: {'Language': 'Hindi', 'Total_Leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT "Language", SUM(CAST("Leads" AS BIGINT)) AS "Total_Leads" FROM "df" WHERE "Leads" IS NOT NULL GROUP BY "Language" ORDER BY "Total_Leads" DESC
+SQL Result: 4 rows returned
+Sample: {'Language': 'Hindi', 'Total_Leads': 26191087.0}
+
+==================================================
+EXECUTING SQL:
+SELECT
+    "Language",
+    SUM(CAST("Leads" AS BIGINT)) AS "Total Leads"
+FROM
+    "df"
+WHERE
+    "Leads" IS NOT NULL AND TRY_CAST("Leads" AS BIGINT) IS NOT NULL
+GROUP BY
+    "Language"
+ORDER BY
+    "Total Leads" DESC
+LIMIT 2
+SQL Result: 2 rows returned
+Sample: {'Language': 'Hindi', 'Total Leads': 26191087.0}
