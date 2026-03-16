@@ -1,0 +1,17 @@
+Product,Category,Sales,Quantity,Region,Month
+Laptop,Electronics,1200,10,North,January
+Phone,Electronics,800,25,South,January
+Tablet,Electronics,450,15,East,January
+Desk,Furniture,350,8,West,January
+Chair,Furniture,200,20,North,February
+Mouse,Electronics,25,100,South,February
+Keyboard,Electronics,75,50,East,February
+Monitor,Electronics,500,12,West,February
+Sofa,Furniture,900,5,North,March
+Table,Furniture,400,10,South,March
+Headphones,Electronics,150,30,East,March
+Webcam,Electronics,100,40,West,March
+Laptop,Electronics,1300,12,North,April
+Phone,Electronics,850,28,South,April
+Tablet,Electronics,500,18,East,April
+Desk,Furniture,380,9,West,April
